@@ -32,6 +32,14 @@ void AHunterCharacter::BeginPlay()
 	Super::BeginPlay();
 	Health = MaxHealth;
 	Stamina = MaxStamina;
+	// NOTE: do not register input here. BeginPlay can run before the
+	// pawn is possessed, so GetController() may still be null and the
+	// mapping context would silently never be added (dead keys).
+}
+
+void AHunterCharacter::BuildInput()
+{
+	if (MappingContext) { return; } // already built
 
 	// Build input in code (see header note).
 	MoveAction = NewObject<UInputAction>(this);
@@ -67,8 +75,14 @@ void AHunterCharacter::BeginPlay()
 	MappingContext->MapKey(AttackAction, EKeys::J);
 	MappingContext->MapKey(AttackAction, EKeys::LeftMouseButton);
 	MappingContext->MapKey(SpecialAction, EKeys::K);
+}
 
-	if (APlayerController* PC = Cast<APlayerController>(GetController()))
+void AHunterCharacter::NotifyControllerChanged()
+{
+	Super::NotifyControllerChanged();
+	BuildInput();
+	// Runs on possession, when the controller is guaranteed to exist.
+	if (APlayerController* PC = Cast<APlayerController>(Controller))
 	{
 		if (UEnhancedInputLocalPlayerSubsystem* Sub =
 			ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PC->GetLocalPlayer()))
@@ -81,6 +95,7 @@ void AHunterCharacter::BeginPlay()
 void AHunterCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
+	BuildInput(); // actions must exist before binding, whatever the order
 	if (UEnhancedInputComponent* EIC = Cast<UEnhancedInputComponent>(PlayerInputComponent))
 	{
 		EIC->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AHunterCharacter::Move);

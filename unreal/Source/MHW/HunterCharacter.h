@@ -23,6 +23,7 @@ public:
 
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
+	virtual void NotifyControllerChanged() override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Hunter")
@@ -54,11 +55,22 @@ protected:
 	void Special();
 
 private:
+	// Idempotent: safe to call from both NotifyControllerChanged and
+	// SetupPlayerInputComponent, whose order is not guaranteed.
+	void BuildInput();
+
+	// UPROPERTY so the GC keeps code-built input objects alive.
+	UPROPERTY(Transient)
 	TObjectPtr<UInputMappingContext> MappingContext;
+	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> MoveAction;
+	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> LookAction;
+	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> DodgeAction;
+	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> AttackAction;
+	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> SpecialAction;
 	float DodgeTimeRemaining = 0.f;
 };
