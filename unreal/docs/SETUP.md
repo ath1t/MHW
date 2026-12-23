@@ -14,9 +14,15 @@
    ```
    Set `WASM_EMSDK_ROOT` to the emsdk folder. Do not install `latest`.
 4. Open `MHW.uproject`, let it build the MHW module.
-5. In editor: create `Content/Maps/L_Arena` (Basic level), set it as
-   Editor Startup Map + Game Default Map, place a PlayerStart, set
-   GameMode to `AHuntGameMode` (already the global default in config).
+5. In editor: create `Content/Maps/L_Arena` (Basic level — it has a
+   floor, light, and PlayerStart) and save it. The config deliberately
+   ships `EditorStartupMap=None` / `GameDefaultMap=None` so the first
+   open does not try to load a map that does not exist yet; once
+   L_Arena is saved, set both to it in Project Settings > Maps & Modes
+   and add it under Packaging > Maps to Cook. GameMode is already
+   `AHuntGameMode` (global default in config). Press Play: you should
+   see a placeholder cube hunter (visible until the GLB import in v0.2)
+   move with WASD/mouse, Space to dodge.
 6. Check `Platforms > SDK Management > Wasm` reads 6.0.10 / 6.0.10.
 7. Package: `Platforms > Package Project`, Package For **Wasm**,
    configuration **Shipping** (deploy tools refuse Development).

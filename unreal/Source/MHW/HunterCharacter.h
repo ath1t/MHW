@@ -6,6 +6,7 @@
 
 class UCameraComponent;
 class USpringArmComponent;
+class UStaticMeshComponent;
 class UInputAction;
 class UInputMappingContext;
 struct FInputActionValue;
@@ -47,6 +48,11 @@ protected:
 	TObjectPtr<USpringArmComponent> CameraBoom;
 	UPROPERTY(VisibleAnywhere, Category = "Camera")
 	TObjectPtr<UCameraComponent> FollowCamera;
+	// Visible stand-in until the hunter GLB is imported (v0.2). Without
+	// it the pawn is an invisible capsule and a working Play test looks
+	// like nothing spawned.
+	UPROPERTY(VisibleAnywhere, Category = "Hunter")
+	TObjectPtr<UStaticMeshComponent> PlaceholderMesh;
 
 	void Move(const FInputActionValue& Value);
 	void Look(const FInputActionValue& Value);
