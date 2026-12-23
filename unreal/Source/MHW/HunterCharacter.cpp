@@ -6,6 +6,9 @@
 #include "EnhancedInputSubsystems.h"
 #include "InputAction.h"
 #include "InputMappingContext.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "UObject/ConstructorHelpers.h"
 
 AHunterCharacter::AHunterCharacter()
 {
@@ -25,6 +28,20 @@ AHunterCharacter::AHunterCharacter()
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
 	FollowCamera->bUsePawnControlRotation = false;
+
+	// Placeholder body (see header): engine cube scaled to roughly the
+	// capsule (r=42, half-height=96), no collision of its own. Deleted
+	// when the hunter GLB lands in v0.2.
+	PlaceholderMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("PlaceholderMesh"));
+	PlaceholderMesh->SetupAttachment(RootComponent);
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeMesh(
+		TEXT("/Engine/BasicShapes/Cube.Cube"));
+	if (CubeMesh.Succeeded())
+	{
+		PlaceholderMesh->SetStaticMesh(CubeMesh.Object);
+	}
+	PlaceholderMesh->SetRelativeScale3D(FVector(0.7f, 0.7f, 1.8f));
+	PlaceholderMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
 
 void AHunterCharacter::BeginPlay()
