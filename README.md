@@ -1,6 +1,13 @@
 # MHW — Hunters of Shadebloom
 
-**▶ Play now: https://mhw.ath1t.workers.dev/**
+**▶ Play now (Three.js build): https://mhw.ath1t.workers.dev/**
+
+> **Which build is live?** The playable/live game is the **Three.js**
+> browser build in this repo (`index.html` + `js/`). The Unreal Engine
+> 5.9 rebuild under `unreal/` is an **uncompiled scaffold — not playable
+> and not live**. It only replaces the Three.js build at cutover, after
+> a proof-of-build on Thio's laptop (the v0.1 gate); until then, "live"
+> always means the Three.js version.
 
 An original third-person hunting game in the browser. You are a hunter of
 **Shadebloom Hamlet**, a hidden village on the edge of the **Verdant Rift**.
@@ -14,8 +21,8 @@ The shape of the hunt (village hub, timed quest, three-faint limit, part
 breaks, a sleeping capture, a mountable beast) is a genre reference only.
 Not affiliated with any existing franchise.
 
-The live Worker serves the `main` branch. The live site serves `main` and
-is live now.
+The live Worker serves the `main` branch — that is the Three.js build
+above, not the Unreal scaffold.
 
 ## How to play
 
